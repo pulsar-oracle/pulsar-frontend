@@ -183,6 +183,25 @@
     .str { color: #86EFAC; }
     .cm { color: #7C8BA1; } /* 5.6:1 on the code background (WCAG AA) */
 
+    /* REPOSITORIES */
+    .repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+    .repo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color .2s;
+    }
+    .repo:hover { border-color: var(--accent); }
+    .repo-name { font-family: "JetBrains Mono", "Fira Code", monospace; font-weight: 600; color: var(--accent); }
+    .repo-desc { font-size: 0.88rem; color: var(--muted); flex: 1; }
+    .repo-lang { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
     /* FOOTER */
     footer {
       border-top: 1px solid var(--border);
@@ -327,6 +346,28 @@
         .expect(<span class="str">"feed not found"</span>);
     feed.value <span class="cm">// scaled by 1_000_000 → $1.05 = 1_050_000</span>
 }</pre>
+  </div>
+</section>
+
+<section id="repos" aria-labelledby="repos-title">
+  <h2 id="repos-title">Open Source</h2>
+  <p class="section-sub">Pulsar is built in the open across three repositories.</p>
+  <div class="repos">
+    <a class="repo" href="https://github.com/pulsar-oracle/pulsar-contracts" target="_blank" rel="noopener">
+      <span class="repo-name">pulsar-contracts</span>
+      <span class="repo-desc">The Soroban aggregator contract: authorized feeders, median aggregation and staleness-safe reads.</span>
+      <span class="repo-lang">Rust</span>
+    </a>
+    <a class="repo" href="https://github.com/pulsar-oracle/pulsar-feeder" target="_blank" rel="noopener">
+      <span class="repo-name">pulsar-feeder</span>
+      <span class="repo-desc">The off-chain feeder node: pulls prices from multiple sources and submits them on-chain.</span>
+      <span class="repo-lang">TypeScript</span>
+    </a>
+    <a class="repo" href="https://github.com/pulsar-oracle/pulsar-website" target="_blank" rel="noopener">
+      <span class="repo-name">pulsar-website</span>
+      <span class="repo-desc">This site: a single static page deployed on Vercel.</span>
+      <span class="repo-lang">HTML</span>
+    </a>
   </div>
 </section>
 
