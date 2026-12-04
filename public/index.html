@@ -181,7 +181,7 @@
     .kw { color: #A78BFA; }
     .fn { color: #6C8EEF; }
     .str { color: #86EFAC; }
-    .cm { color: #475569; }
+    .cm { color: #7C8BA1; } /* 5.6:1 on the code background (WCAG AA) */
 
     /* FOOTER */
     footer {
@@ -194,6 +194,31 @@
     footer a { color: var(--accent); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
+    /* ACCESSIBILITY */
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      z-index: 20;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 1rem; }
+    main:focus { outline: none; }
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+      .btn-primary:hover { transform: none; }
+    }
+
     @media (max-width: 600px) {
       nav { padding: 1rem; }
       .nav-links { gap: 1rem; }
@@ -203,8 +228,10 @@
 </head>
 <body>
 
-<nav>
-  <div class="nav-logo">⬡ <span>Pulsar</span></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav aria-label="Primary">
+  <div class="nav-logo"><span aria-hidden="true">⬡</span> <span>Pulsar</span></div>
   <div class="nav-links">
     <a href="#how-it-works">How it works</a>
     <a href="#feeds">Feeds</a>
@@ -212,6 +239,8 @@
     <a href="https://github.com/pulsar-oracle" target="_blank" rel="noopener">GitHub</a>
   </div>
 </nav>
+
+<main id="main" tabindex="-1">
 
 <div class="hero">
   <div class="badge">Built for Stellar · Soroban-native</div>
@@ -257,10 +286,10 @@
     <table class="feeds-table">
       <thead>
         <tr>
-          <th>Feed</th>
-          <th>Description</th>
-          <th>Update Interval</th>
-          <th>Status</th>
+          <th scope="col">Feed</th>
+          <th scope="col">Description</th>
+          <th scope="col">Update Interval</th>
+          <th scope="col">Status</th>
         </tr>
       </thead>
       <tbody>
@@ -268,19 +297,19 @@
           <td><code>XLM_USD</code></td>
           <td>XLM / US Dollar spot price</td>
           <td>60s</td>
-          <td><span class="dot"></span>Testnet</td>
+          <td><span class="dot" aria-hidden="true"></span>Testnet</td>
         </tr>
         <tr>
           <td><code>BTC_USD</code></td>
           <td>Bitcoin / US Dollar spot price</td>
           <td>60s</td>
-          <td><span class="dot"></span>Testnet</td>
+          <td><span class="dot" aria-hidden="true"></span>Testnet</td>
         </tr>
         <tr>
           <td><code>ETH_USD</code></td>
           <td>Ethereum / US Dollar spot price</td>
           <td>60s</td>
-          <td><span class="dot"></span>Testnet</td>
+          <td><span class="dot" aria-hidden="true"></span>Testnet</td>
         </tr>
       </tbody>
     </table>
@@ -300,6 +329,8 @@
 }</pre>
   </div>
 </section>
+
+</main>
 
 <footer>
   <p>
