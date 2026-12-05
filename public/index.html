@@ -183,6 +183,8 @@
     .fn { color: #6C8EEF; }
     .str { color: #86EFAC; }
     .cm { color: #7C8BA1; } /* 5.6:1 on the code background (WCAG AA) */
+    .code-note { color: var(--muted); font-size: 0.88rem; margin-top: 1rem; }
+    .code-note code { font-family: "JetBrains Mono", "Fira Code", monospace; color: var(--text); font-size: 0.85em; }
 
     /* REPOSITORIES */
     .repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
@@ -340,14 +342,19 @@
   <h2>Consume a Feed</h2>
   <p class="section-sub">One cross-contract call is all it takes.</p>
   <div class="code-block">
-    <pre><span class="cm">// Read the XLM/USD price inside your Soroban contract</span>
+    <pre><span class="cm">// Read the XLM/USD price, refusing anything older than 5 minutes</span>
 <span class="kw">pub fn</span> <span class="fn">get_xlm_price</span>(env: Env, pulsar: Address) -> i128 {
     <span class="kw">let</span> client = pulsar_contracts::Client::new(&env, &pulsar);
-    <span class="kw">let</span> feed = client.<span class="fn">get</span>(&symbol_short!(<span class="str">"XLM_USD"</span>))
-        .expect(<span class="str">"feed not found"</span>);
+    <span class="kw">let</span> feed = client
+        .<span class="fn">get_no_older_than</span>(&symbol_short!(<span class="str">"XLM_USD"</span>), &300)
+        .expect(<span class="str">"price missing or stale"</span>);
     feed.value <span class="cm">// scaled by 1_000_000 → $1.05 = 1_050_000</span>
 }</pre>
   </div>
+  <p class="code-note">
+    <code>get_no_older_than</code> returns nothing once a price is older than the age you pass, so your contract
+    never acts on a stale value if feeders stop submitting. <code>get</code> returns the latest value regardless of age.
+  </p>
 </section>
 
 <section id="repos" aria-labelledby="repos-title">
