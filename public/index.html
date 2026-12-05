@@ -133,6 +133,16 @@
     }
     .step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
     .step p { font-size: 0.88rem; color: var(--muted); }
+    .step a { color: var(--accent); }
+    .step code {
+      font-family: "JetBrains Mono", "Fira Code", monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: rgba(108,142,239,0.1);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
 
     /* FEEDS */
     .feeds-table {
@@ -355,6 +365,28 @@
     <code>get_no_older_than</code> returns nothing once a price is older than the age you pass, so your contract
     never acts on a stale value if feeders stop submitting. <code>get</code> returns the latest value regardless of age.
   </p>
+</section>
+
+<section id="run-a-feeder" aria-labelledby="feeder-title">
+  <h2 id="feeder-title">Run a Feeder</h2>
+  <p class="section-sub">Feeder nodes supply the data. Operators are approved by the Pulsar admin before their submissions count.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <h3>Set Up the Node</h3>
+      <p>Clone <a href="https://github.com/pulsar-oracle/pulsar-feeder" target="_blank" rel="noopener">pulsar-feeder</a>, copy <code>.env.example</code> to <code>.env</code>, and set <code>FEEDER_SECRET_KEY</code> (a funded Stellar account) and <code>PULSAR_CONTRACT_ID</code>.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <h3>Get Approved</h3>
+      <p>Send your feeder's public <code>G…</code> address to the Pulsar admin, who authorizes it with <code>add_feeder</code>. On startup the node checks this and tells you if it isn't approved yet.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <h3>Start Submitting</h3>
+      <p>Run <code>npm install</code>, <code>npm run build</code> and <code>npm start</code>. Set <code>HEALTH_PORT</code> to expose a <code>/health</code> endpoint for your monitoring.</p>
+    </div>
+  </div>
 </section>
 
 <section id="repos" aria-labelledby="repos-title">
