@@ -174,6 +174,7 @@
       margin-right: 0.5rem;
       box-shadow: 0 0 6px #22C55E;
     }
+    .dot.pending { background: #F59E0B; box-shadow: 0 0 6px #F59E0B; }
     .table-wrap {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -195,7 +196,8 @@
     .str { color: #86EFAC; }
     .cm { color: #7C8BA1; } /* 5.6:1 on the code background (WCAG AA) */
     .code-note { color: var(--muted); font-size: 0.88rem; margin-top: 1rem; }
-    .code-note code { font-family: "JetBrains Mono", "Fira Code", monospace; color: var(--text); font-size: 0.85em; }
+    .code-note code { font-family: "JetBrains Mono", "Fira Code", monospace; color: var(--text); font-size: 0.85em; overflow-wrap: anywhere; }
+    .code-note a { color: var(--accent); }
 
     /* REPOSITORIES */
     .repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
@@ -302,7 +304,7 @@
     <div class="step">
       <div class="step-num">2</div>
       <h3>On-Chain Aggregation</h3>
-      <p>The Pulsar aggregator contract collects submissions, computes the median, and stores the result on-chain — live on Stellar Testnet, with Mainnet coming soon.</p>
+      <p>The Pulsar aggregator contract collects submissions, computes the median, and stores the result on-chain — deployed on Stellar Testnet, with Mainnet coming soon.</p>
     </div>
     <div class="step">
       <div class="step-num">3</div>
@@ -313,8 +315,8 @@
 </section>
 
 <section id="feeds">
-  <h2>Live Data Feeds</h2>
-  <p class="section-sub">Available on Stellar Testnet — Mainnet launching soon.</p>
+  <h2>Data Feeds</h2>
+  <p class="section-sub">Registered on the Pulsar Testnet contract. A feed publishes its first price once three approved feeders are submitting to it.</p>
   <div class="table-wrap">
     <table class="feeds-table">
       <thead>
@@ -330,23 +332,27 @@
           <td><code>XLM_USD</code></td>
           <td>XLM / US Dollar spot price</td>
           <td>60s</td>
-          <td><span class="dot" aria-hidden="true"></span>Testnet</td>
+          <td><span class="dot pending" aria-hidden="true"></span>Awaiting feeders</td>
         </tr>
         <tr>
           <td><code>BTC_USD</code></td>
           <td>Bitcoin / US Dollar spot price</td>
           <td>60s</td>
-          <td><span class="dot" aria-hidden="true"></span>Testnet</td>
+          <td><span class="dot pending" aria-hidden="true"></span>Awaiting feeders</td>
         </tr>
         <tr>
           <td><code>ETH_USD</code></td>
           <td>Ethereum / US Dollar spot price</td>
           <td>60s</td>
-          <td><span class="dot" aria-hidden="true"></span>Testnet</td>
+          <td><span class="dot pending" aria-hidden="true"></span>Awaiting feeders</td>
         </tr>
       </tbody>
     </table>
   </div>
+  <p class="code-note">
+    Testnet contract: <code>CAPWRBNZUJQDKAGWF4HSKO65BTEUYSHFPUCPYDIE6PZ2FMHQDL3ZR4LI</code> ·
+    <a href="https://stellar.expert/explorer/testnet/contract/CAPWRBNZUJQDKAGWF4HSKO65BTEUYSHFPUCPYDIE6PZ2FMHQDL3ZR4LI" target="_blank" rel="noopener">View on Stellar Expert</a>
+  </p>
 </section>
 
 <section id="usage">
