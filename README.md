@@ -20,7 +20,7 @@ npx serve public
 |------------|----------|
 | [pulsar-contracts](https://github.com/pulsar-oracle/pulsar-contracts) | Soroban aggregator contract (Rust) |
 | [pulsar-feeder](https://github.com/pulsar-oracle/pulsar-feeder) | Off-chain feeder node (TypeScript) |
-| **pulsar-website** (this repo) | Landing page |
+| **pulsar-frontend** (this repo) | Landing page |
 
 ## License
 
