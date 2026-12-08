@@ -198,6 +198,7 @@
     .code-note { color: var(--muted); font-size: 0.88rem; margin-top: 1rem; }
     .code-note code { font-family: "JetBrains Mono", "Fira Code", monospace; color: var(--text); font-size: 0.85em; overflow-wrap: anywhere; }
     .code-note a { color: var(--accent); }
+    .try-title { font-size: 1rem; margin: 1.5rem 0 0.75rem; color: var(--text); }
 
     /* REPOSITORIES */
     .repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
@@ -371,6 +372,16 @@
   <p class="code-note">
     <code>get_no_older_than</code> returns nothing once a price is older than the age you pass, so your contract
     never acts on a stale value if feeders stop submitting. <code>get</code> returns the latest value regardless of age.
+  </p>
+  <h3 class="try-title">Try it from the command line</h3>
+  <div class="code-block">
+    <pre>stellar contract invoke --network testnet \
+  --id CAPWRBNZUJQDKAGWF4HSKO65BTEUYSHFPUCPYDIE6PZ2FMHQDL3ZR4LI \
+  --source-account YOUR_ACCOUNT --send no \
+  -- get_no_older_than --feed_id XLM_USD --max_age 300</pre>
+  </div>
+  <p class="code-note">
+    <code>--send no</code> only simulates the call, so it costs nothing. It prints <code>null</code> until three approved feeders have submitted a price.
   </p>
 </section>
 
