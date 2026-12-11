@@ -17,6 +17,14 @@ It's a single static page (`public/index.html`) deployed on Vercel. `vercel.json
 
 `vercel.json` sets a strict Content-Security-Policy (`default-src 'none'`), so the page can't load scripts, fonts or remote images: styles are inline and the only image is the data-URI favicon. Keep new content inside those limits, or extend the policy deliberately.
 
+## Keeping It Accurate
+
+The page states facts about the deployment, so update it when they change:
+
+- **Testnet contract ID** appears in the Data Feeds note and in the command-line example in `index.html`. After a redeploy, change both.
+- **Feed status** reads "Awaiting feeders" until three approved feeders are submitting. Change it to a live status only after reading a price from the contract.
+- Bump `lastmod` in `public/sitemap.xml`.
+
 ## Local Preview
 
 ```bash
